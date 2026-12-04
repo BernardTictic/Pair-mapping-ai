@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#0b1220"/>
+<rect x="54" y="54" width="404" height="404" rx="78" fill="#121d30" stroke="#69b7ff" stroke-width="12"/>
+<g fill="#edf4ff" font-family="system-ui,sans-serif" font-weight="800" text-anchor="middle">
+<text x="256" y="230" font-size="116">3D</text><text x="256" y="350" font-size="116" fill="#58d6a0">2D</text>
+</g></svg>

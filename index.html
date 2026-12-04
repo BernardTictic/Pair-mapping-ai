@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D-to-2D Pair Mapping AI · V1</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364f;--muted:#9fb0c8;--text:#edf4ff;--accent:#69b7ff;--green:#58d6a0}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0b1220,#101b2e);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}main{max-width:1050px;margin:auto;padding:28px 18px 60px}h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:0 0 8px}.sub,.muted{color:var(--muted)}.tag{display:inline-block;border:1px solid #2d5678;color:#9bd1ff;padding:4px 9px;border-radius:99px;font-size:12px;margin-bottom:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;box-shadow:0 12px 35px #0002}label{display:block;font-weight:650;margin:10px 0 6px}input,textarea,select{width:100%;border:1px solid #344863;background:#0b1525;color:var(--text);border-radius:10px;padding:11px 12px;font:inherit}textarea{min-height:175px;resize:vertical}button{background:var(--accent);color:#071321;border:0;border-radius:10px;padding:12px 18px;font-weight:800;cursor:pointer;margin-top:14px}button:hover{filter:brightness(1.08)}.pairs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chip{background:#1c304a;border:1px solid #345273;padding:7px 11px;border-radius:9px;font-weight:750}.top{border-color:#347b63;background:#102a27}.small{font-size:12px;color:var(--muted)}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:#b8cbe3;font-size:12px;text-transform:uppercase;letter-spacing:.05em}.rank{font-weight:850;color:var(--green)}.bar{height:7px;background:#26364f;border-radius:99px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#4d9ee8,#58d6a0)}.note{border-left:3px solid #d4a94d;padding:10px 12px;background:#282316;border-radius:7px;color:#f2dfb4;margin-top:12px}.status{margin-top:10px;color:var(--green)}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:22px 13px 45px}.panel{padding:15px}table{font-size:13px}th,td{padding:8px 5px}}
+</style>
+<meta name="theme-color" content="#0b1220">
+<meta name="description" content="3D-to-2D Pair Mapping AI research dashboard">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+\n</head>
+<body><main>
+<div class="tag">RESEARCH PROTOTYPE · VERSION 1.0</div>
+<h1>3D-to-2D Pair Mapping AI</h1><p class="sub">Generate nine date-based pairs, rank them from prior draw history, and inspect the evidence. This is a statistical research tool, not a lottery prediction guarantee.</p>
+<div class="grid">
+<section class="panel"><h2>1 · Generate today's pairs</h2>
+<label for="seed">Previous day's 9 PM result</label><input id="seed" inputmode="numeric" maxlength="3" value="378" placeholder="e.g. 378">
+<label for="target">Target draw date</label><input id="target" type="date" value="2026-12-05">
+<button id="generate">Generate and rank pairs</button>
+<div id="pairout" class="pairs"><span class="chip">34</span><span class="chip">35</span><span class="chip">36</span><span class="chip">74</span><span class="chip">75</span><span class="chip">76</span><span class="chip">84</span><span class="chip">85</span><span class="chip">86</span></div>
+<p class="small">Date digits are previous day, target day, next day, using the final digit of each day number. Example: Dec 5 → 456; Nov 30 → 901; Dec 1 → 012.</p>
+</section>
+<section class="panel"><h2>2 · Historical results</h2>
+<p class="muted">Paste one draw per line in this format: <b>YYYY-MM-DD,draw time,result</b>. Only rows before the target date are used for ranking.</p>
+<label for="history">Historical draw data</label><textarea id="history" placeholder="2026-11-30,2PM,184&#10;2026-11-30,5PM,029&#10;2026-11-30,9PM,148"></textarea>
+<p class="small">Keep leading zeros. Use all available draws in chronological order. The rolling analysis uses the most recent 30 eligible draws.</p>
+</section></div>
+<section class="panel"><h2>3 · Pair ranking</h2><p class="muted">Scores are transparent heuristic scores, not probabilities: 60% historical pair co-occurrence, 25% combined digit frequency, 15% recency. All features use only prior draws.</p>
+<div id="summary" class="muted">Generate pairs to see their ranking. Add historical results for meaningful scores.</div>
+<div style="overflow-x:auto"><table><thead><tr><th>Rank</th><th>Pair</th><th>Score</th><th>Pair hits</th><th>Digit activity</th><th>Last seen</th></tr></thead><tbody id="rankbody"><tr><td colspan="6" class="muted">Waiting for data</td></tr></tbody></table></div>
+<div id="warning" class="note">No historical data is loaded. The example pairs above are illustrative only; no pair is currently supported by historical evidence.</div>
+</section>
+<section class="panel"><h2>4 · Backtest rules</h2><ul><li>A pair counts if both digits occur anywhere in a winning 3D result, regardless of order.</li><li>A repeated pair such as 33 requires two occurrences of digit 3.</li><li>Candidate pairs are generated from each previous 9 PM result and the target date digits.</li><li>Ranking must be computed before the target day's 2 PM, 5 PM, and 9 PM results.</li><li>Evaluation reports pair coverage separately from exact 3D wins. Random baseline and out-of-sample testing are required before judging performance.</li></ul></section>
+<footer class="small" style="margin-top:20px">V1 prototype · Runs locally in your browser. Data entered here is not uploaded.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function dateDigits(s){const d=new Date(s+'T12:00:00');if(Number.isNaN(d.getTime()))throw Error('Choose a valid target date.');const prev=new Date(d);prev.setDate(d.getDate()-1);const next=new Date(d);next.setDate(d.getDate()+1);return [prev.getDate()%10,d.getDate()%10,next.getDate()%10].join('')}
+function parseRows(){const lines=$('history').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);const rows=[];for(let i=0;i<lines.length;i++){const p=lines[i].split(',').map(x=>x.trim());if(p.length!==3||!/^\d{4}-\d{2}-\d{2}$/.test(p[0])||!/^(2PM|5PM|9PM)$/i.test(p[1])||!/^\d{3}$/.test(p[2]))throw Error('Line '+(i+1)+': use YYYY-MM-DD,draw time,result (example: 2026-11-30,9PM,148).');rows.push({date:p[0],time:p[1].toUpperCase(),result:p[2]})}return rows}
+function hasPair(n,p){const a=p[0],b=p[1];if(a===b)return [...n].filter(x=>x===a).length>=2;return n.includes(a)&&n.includes(b)}
+function rank(){try{const seed=$('seed').value.trim();if(!/^\d{3}$/.test(seed))throw Error('Enter a 3-digit previous 9 PM result, including any leading zero.');const target=$('target').value;if(!target)throw Error('Choose a target date.');const dd=dateDigits(target);const pairs=[...new Set([...seed].flatMap(a=>[...dd].map(b=>a+b)))];$('pairout').innerHTML=pairs.map(p=>`<span class="chip">${p}</span>`).join('');let rows=parseRows().filter(r=>r.date<target).sort((a,b)=>a.date.localeCompare(b.date)||({ '2PM':0,'5PM':1,'9PM':2}[a.time]-{'2PM':0,'5PM':1,'9PM':2}[b.time]));const recent=rows.slice(-30);const digitCount=Array(10).fill(0);recent.forEach(r=>[...r.result].forEach(x=>digitCount[+x]++));const maxD=Math.max(1,...digitCount);const scored=pairs.map(pair=>{const hits=recent.filter(r=>hasPair(r.result,pair));const pairRate=hits.length/Math.max(1,recent.length);const digitRate=((digitCount[+pair[0]]+digitCount[+pair[1]])/(2*Math.max(1,recent.length*3)));const last=hits.length?recent.length-1-Math.max(...hits.map(h=>recent.indexOf(h))):null;const recency=last===null?0:1/(1+last);const raw=.60*pairRate+.25*digitRate+.15*recency;return {pair,hits:hits.length,digit:digitRate,last:last===null?'Not seen':last===0?'Most recent':last+' draws ago',raw}});const max=Math.max(0,...scored.map(x=>x.raw));scored.sort((a,b)=>b.raw-a.raw||a.pair.localeCompare(b.pair));$('rankbody').innerHTML=scored.map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.pair}</b></td><td class="rank">${max?((x.raw/max)*100).toFixed(1):'0.0'}</td><td>${x.hits}/${recent.length}</td><td>${(x.digit*100).toFixed(1)}%</td><td>${x.last}</td></tr>`).join('');$('summary').textContent=`Date number: ${dd} · Candidate pairs: ${pairs.length} · Eligible historical draws: ${rows.length} · Rolling window: ${recent.length} draws.`;$('warning').textContent=recent.length<30?`Only ${recent.length} eligible prior draws loaded. Add at least 30 historical draws for the intended rolling window. Scores are preliminary and are not calibrated probabilities.`:'Ranking uses the latest 30 eligible draws. A higher score means stronger historical features under this chosen formula—not a higher proven chance of winning.';}catch(e){$('summary').textContent='';$('warning').textContent=e.message}}
+$('generate').addEventListener('click',rank);rank();
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+}
+</script>
+\n</body></html>
